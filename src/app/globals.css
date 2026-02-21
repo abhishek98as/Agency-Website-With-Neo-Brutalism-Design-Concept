@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-neon: var(--neon);
+  --color-void: var(--void);
+  --color-void-light: var(--void-light);
+  --color-void-lighter: var(--void-lighter);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 72 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 72 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 72 100% 50%;
+    --radius: 0rem;
+    
+    /* Neo Brutalism Custom Properties */
+    --neon: #CCFF00;
+    --void: #050505;
+    --void-light: #0A0A0A;
+    --void-lighter: #111111;
+  }
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-void text-white antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    cursor: none;
+    overflow-x: hidden;
+  }
+  
+  /* Hide default cursor on interactive elements */
+  a, button, [role="button"], input, textarea, select {
+    cursor: none;
+  }
+  
+  /* Selection styling */
+  ::selection {
+    background: var(--neon);
+    color: black;
+  }
+}
+
+@layer components {
+  /* Neo Brutalism Typography */
+  .text-hero {
+    font-size: clamp(3rem, 15vw, 12rem);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  
+  .text-section {
+    font-size: clamp(2rem, 8vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  
+  .text-sub {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  
+  /* Brutalist Button */
+  .btn-brutal {
+    @apply relative inline-flex items-center justify-center px-8 py-4 font-bold uppercase tracking-wider;
+    background: var(--neon);
+    color: black;
+    border: 2px solid black;
+    box-shadow: 4px 4px 0px 0px black;
+    transition: all 0.15s ease;
+  }
+  
+  .btn-brutal:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px black;
+  }
+  
+  .btn-brutal:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px 0px black;
+  }
+  
+  .btn-brutal-outline {
+    @apply relative inline-flex items-center justify-center px-8 py-4 font-bold uppercase tracking-wider;
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    box-shadow: 4px 4px 0px 0px white;
+    transition: all 0.15s ease;
+  }
+  
+  .btn-brutal-outline:hover {
+    background: white;
+    color: black;
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px white;
+  }
+  
+  /* Service Item Hover Effect */
+  .service-item {
+    @apply relative overflow-hidden;
+  }
+  
+  .service-item::before {
+    content: '';
+    @apply absolute inset-0;
+    background: var(--neon);
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .service-item:hover::before {
+    transform: translateX(0);
+  }
+  
+  .service-item span {
+    @apply relative z-10;
+    transition: color 0.3s ease;
+  }
+  
+  .service-item:hover span {
+    color: black;
+  }
+  
+  /* Card Styles */
+  .card-brutal {
+    @apply relative;
+    border: 2px solid;
+    box-shadow: 4px 4px 0px 0px currentColor;
+  }
+  
+  .card-brutal-black {
+    @apply relative;
+    border: 2px solid black;
+    box-shadow: 4px 4px 0px 0px black;
+  }
+  
+  .card-brutal-white {
+    @apply relative;
+    border: 2px solid white;
+    box-shadow: 4px 4px 0px 0px white;
+  }
+  
+  /* Noise Texture Overlay */
+  .noise-overlay {
+    @apply pointer-events-none fixed inset-0 z-50 opacity-[0.03];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  
+  /* Grid Pattern */
+  .grid-pattern {
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--void);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--neon);
+    border-radius: 0;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-dark);
+  }
+}
+
+@layer utilities {
+  /* Text Stroke */
+  .text-stroke {
+    -webkit-text-stroke: 2px currentColor;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .text-stroke-thin {
+    -webkit-text-stroke: 1px currentColor;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* Blend Modes */
+  .blend-difference {
+    mix-blend-mode: difference;
+  }
+  
+  .blend-exclusion {
+    mix-blend-mode: exclusion;
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Mobile cursor restoration */
+@media (pointer: coarse) {
+  body, a, button, [role="button"], input, textarea, select {
+    cursor: auto !important;
+  }
+}
+/* App-specific styles */
+
+/* Ensure smooth transitions between sections */
+main {
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Section base styles */
+section {
+  position: relative;
+}
+
+/* Ensure pinned sections work correctly */
+.pin-spacer {
+  overflow: visible !important;
+}
+
+/* Form select styling */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23CCFF00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 48px;
+}
+
+/* Focus states */
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 2px rgba(204, 255, 0, 0.2);
+}
+
+/* Button disabled state */
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Image loading placeholder */
+img {
+  background-color: #0a0a0a;
+}
+
+/* Smooth image transitions */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Link hover underline animation */
+a {
+  position: relative;
+}
+
+/* Prevent text selection on interactive elements */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hardware acceleration for animations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-orbit {
+    animation: none !important;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .text-hero {
+    font-size: clamp(2.5rem, 12vw, 6rem);
+  }
+  
+  .text-section {
+    font-size: clamp(1.8rem, 7vw, 4rem);
+  }
+  
+  .text-sub {
+    font-size: clamp(1.2rem, 4vw, 2rem);
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --neon: #CCFF00;
+    --void: #000000;
+  }
+}
+
