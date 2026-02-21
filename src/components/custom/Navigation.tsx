@@ -1,47 +1,75 @@
 "use client";
-import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
-import { useTextScramble } from '@/hooks/useTextScramble';
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X, ChevronDown, Waves } from "lucide-react";
 
-const navItems = [
-  { label: 'WORK', href: '/work' },
-  { label: 'SERVICES', href: '/services' },
-  { label: 'ABOUT', href: '/about' },
-  { label: 'CONTACT', href: '/contact' },
+const productsDropdown = [
+  { label: "AI Photoshoot", href: "/products#ai-photoshoot" },
+  { label: "AI Ecommerce Listing", href: "/products#ai-listing" },
+  { label: "Ad Management", href: "/products#ad-management" },
+  { label: "Realtime Dashboards", href: "/products#dashboards" },
 ];
 
-function ScrambleLink({
-  href,
-  label,
-  className,
-  onClick
-}: {
-  href: string;
-  label: string;
-  className?: string;
-  onClick?: () => void;
-}) {
-  const linkRef = useRef<HTMLAnchorElement>(null);
-  const { scramble } = useTextScramble();
+const solutionsDropdown = [
+  { label: "Ecommerce", href: "/solutions#ecommerce" },
+  { label: "Cloud", href: "/solutions#cloud" },
+  { label: "Automation", href: "/solutions#automation" },
+  { label: "AI & ML", href: "/solutions#ai" },
+  { label: "Marketplace Onboarding", href: "/solutions#onboarding" },
+];
 
-  const handleMouseEnter = () => {
-    if (linkRef.current) {
-      scramble(linkRef.current, label, 400);
-    }
-  };
+
+
+function NavDropdown({
+  label,
+  href,
+  items,
+}: {
+  label: string;
+  href: string;
+  items: { label: string; href: string }[];
+}) {
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <Link
-      ref={linkRef}
-      href={href}
-      className={className}
-      onMouseEnter={handleMouseEnter}
-      onClick={onClick}
+    <div
+      className="relative group"
+      onMouseEnter={() => setIsOpen(true)}
+      onMouseLeave={() => setIsOpen(false)}
     >
-      {label}
-    </Link>
+      <Link
+        href={href}
+        className="flex items-center gap-1 text-sm font-bold tracking-widest text-void dark:text-white group-hover:text-primary transition-colors py-2"
+      >
+        {label}
+        <ChevronDown
+          size={16}
+          className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+            }`}
+        />
+      </Link>
+
+      {/* Dropdown Menu */}
+      <div
+        className={`absolute top-full left-0 pt-2 w-56 transition-all duration-200 origin-top-left ${isOpen
+          ? "opacity-100 scale-100 pointer-events-auto"
+          : "opacity-0 scale-95 pointer-events-none"
+          }`}
+      >
+        <div className="flex flex-col py-2 bg-white dark:bg-void border-2 border-void dark:border-white custom-shadow">
+          {items.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="px-4 py-2 text-sm font-semibold text-void dark:text-white hover:bg-neon hover:text-void transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -52,93 +80,117 @@ export function Navigation() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
+      setIsScrolled(window.scrollY > 50);
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
-    setIsMobileMenuOpen(false);
+    const timer = setTimeout(() => setIsMobileMenuOpen(false), 0);
+    return () => clearTimeout(timer);
   }, [pathname]);
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
-          ? 'bg-void/90 backdrop-blur-md py-4'
-          : 'bg-transparent py-6'
+        className={`fixed top-0 left-0 right-0 z-50 h-[72px] transition-all duration-300 border-b-2 border-transparent ${isScrolled
+          ? "bg-white dark:bg-void border-void dark:border-white shadow-[0_4px_0_0_rgba(0,0,0,1)] dark:shadow-[0_4px_0_0_rgba(255,255,255,1)]"
+          : "bg-white dark:bg-void"
           }`}
       >
-        <div className="w-full px-6 md:px-10 flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="relative group">
-            <span className="text-2xl md:text-3xl font-black tracking-tighter text-white">
-              KROWN
+        <div className="w-full h-full px-6 lg:px-10 flex items-center justify-between max-w-7xl mx-auto">
+          {/* Logo Section */}
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="relative flex items-center justify-center p-1 bg-primary border-2 border-void group-hover:-translate-y-1 group-hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">
+              <Waves size={24} className="text-void" strokeWidth={3} />
+            </div>
+            <span className="text-2xl font-black tracking-tighter text-void dark:text-white uppercase">
+              TheDigiOcean
             </span>
-            <span className="absolute -bottom-1 left-0 w-0 h-[3px] bg-neon transition-all duration-300 group-hover:w-full" />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-10">
-            {navItems.map((item) => (
-              <ScrambleLink
-                key={item.label}
-                href={item.href}
-                label={item.label}
-                className="text-sm font-bold tracking-widest text-white/80 hover:text-white transition-colors relative group"
-              />
-            ))}
+          {/* Desktop Center Links */}
+          <div className="hidden lg:flex items-center gap-8">
+            <Link
+              href="/"
+              className="text-sm font-bold tracking-widest text-void dark:text-white hover:text-primary transition-colors"
+            >
+              HOME
+            </Link>
+            <NavDropdown label="PRODUCTS" href="/products" items={productsDropdown} />
+            <NavDropdown label="SOLUTIONS" href="/solutions" items={solutionsDropdown} />
+            <Link href="/pricing" className="text-sm font-bold tracking-widest text-void dark:text-white hover:text-primary transition-colors">
+              PRICING
+            </Link>
+            <Link href="/about" className="text-sm font-bold tracking-widest text-void dark:text-white hover:text-primary transition-colors">
+              ABOUT US
+            </Link>
           </div>
 
-          {/* CTA Button */}
-          <Link
-            href="/contact"
-            className="hidden md:inline-flex btn-brutal text-sm"
-          >
-            START PROJECT
-          </Link>
+          {/* Desktop Right CTAs */}
+          <div className="hidden lg:flex items-center gap-4">
+            <Link
+              href="/demo"
+              className="px-5 py-2 text-sm font-bold border-2 border-void text-white bg-primary hover:bg-primary/90 hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] transition-all"
+            >
+              REQUEST DEMO
+            </Link>
+          </div>
 
           {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-white"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
+          <div className="flex lg:hidden items-center gap-4">
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="p-2 border-2 border-void dark:border-white bg-white dark:bg-void text-void dark:text-white hover:bg-neon transition-colors"
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Drawer */}
       <div
-        className={`fixed inset-0 z-40 bg-void transition-transform duration-500 md:hidden ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`fixed inset-0 z-40 bg-white dark:bg-void transition-transform duration-500 lg:hidden pt-[72px] overflow-y-auto ${isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"
           }`}
       >
-        <div className="flex flex-col items-center justify-center h-full gap-8">
-          {navItems.map((item, index) => (
+        <div className="flex flex-col p-6 gap-6">
+          <Link href="/" className="text-3xl font-black text-void dark:text-white">HOME</Link>
+
+          <div className="flex flex-col gap-2">
+            <Link href="/products" className="text-3xl font-black text-void dark:text-white">PRODUCTS</Link>
+            <div className="pl-4 flex flex-col gap-2 border-l-4 border-neon">
+              {productsDropdown.map(item => (
+                <Link key={item.label} href={item.href} className="text-lg font-bold text-void/70 dark:text-white/70">{item.label}</Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <Link href="/solutions" className="text-3xl font-black text-void dark:text-white">SOLUTIONS</Link>
+            <div className="pl-4 flex flex-col gap-2 border-l-4 border-neon">
+              {solutionsDropdown.map(item => (
+                <Link key={item.label} href={item.href} className="text-lg font-bold text-void/70 dark:text-white/70">{item.label}</Link>
+              ))}
+            </div>
+          </div>
+
+
+          <Link href="/pricing" className="text-3xl font-black text-void dark:text-white">PRICING</Link>
+          <Link href="/about" className="text-3xl font-black text-void dark:text-white">ABOUT US</Link>
+
+          <div className="flex flex-col gap-4 mt-8">
             <Link
-              key={item.label}
-              href={item.href}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="text-4xl font-black tracking-tighter text-white hover:text-neon transition-colors"
-              style={{ animationDelay: `${index * 100}ms` }}
+              href="/demo"
+              className="text-center px-6 py-4 text-xl font-black border-4 border-void text-white bg-primary custom-shadow"
             >
-              {item.label}
+              REQUEST DEMO
             </Link>
-          ))}
-          <Link
-            href="/contact"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="btn-brutal mt-8"
-          >
-            START PROJECT
-          </Link>
+          </div>
         </div>
       </div>
     </>
   );
 }
-

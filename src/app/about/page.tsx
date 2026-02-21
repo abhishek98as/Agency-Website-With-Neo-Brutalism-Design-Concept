@@ -1,388 +1,171 @@
-'use client';
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Award, Users, Globe, Target } from 'lucide-react';
-import Link from 'next/link';
-
-gsap.registerPlugin(ScrollTrigger);
-
-const values = [
-  {
-    icon: Target,
-    title: 'PURPOSE-DRIVEN',
-    description: 'Every project starts with understanding your why. We build solutions that align with your vision and drive real results.',
-  },
-  {
-    icon: Users,
-    title: 'COLLABORATION',
-    description: 'We work as an extension of your team. Transparent communication and shared goals are at the heart of everything we do.',
-  },
-  {
-    icon: Award,
-    title: 'EXCELLENCE',
-    description: 'Good enough is never enough. We obsess over details and push boundaries to deliver work that exceeds expectations.',
-  },
-  {
-    icon: Globe,
-    title: 'INNOVATION',
-    description: 'Technology evolves rapidly. We stay ahead of the curve, bringing cutting-edge solutions to every challenge.',
-  },
-];
+import Link from "next/link";
+import { ChevronRight, ArrowUpRight, Trophy, MapPin, Target, Eye, Flame } from "lucide-react";
 
 const team = [
-  {
-    name: 'ALEX CHEN',
-    role: 'Founder & CEO',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
-  },
-  {
-    name: 'SARAH MILLER',
-    role: 'Creative Director',
-    image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop',
-  },
-  {
-    name: 'MARCUS JOHNSON',
-    role: 'Tech Lead',
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop',
-  },
-  {
-    name: 'EMMA WILSON',
-    role: 'Strategy Director',
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop',
-  },
+  { name: "Rahul Sharma", role: "Founder & CEO", bg: "bg-neon" },
+  { name: "Priya Patel", role: "Chief AI Officer", bg: "bg-primary" },
+  { name: "Amit Kumar", role: "Head of Engineering", bg: "bg-white" },
+  { name: "Sneha Reddy", role: "VP of Product", bg: "bg-white" },
+  { name: "Vikram Singh", role: "Head of Sales", bg: "bg-primary" },
+  { name: "Ananya Iyer", role: "Lead Design", bg: "bg-neon" },
 ];
 
-const milestones = [
-  { year: '2016', event: 'KROWN founded in Berlin' },
-  { year: '2018', event: 'First major enterprise client' },
-  { year: '2020', event: 'Expanded to 20+ team members' },
-  { year: '2022', event: 'Opened London office' },
-  { year: '2024', event: '150+ projects completed' },
+const timeline = [
+  { year: "2019", title: "The Beginning", desc: "Started as a 2-person agency in a Bangalore garage helping local D2C brands list on Amazon." },
+  { year: "2021", title: "AI Integration", desc: "Built our first proprietary machine learning model for dynamic bid optimization." },
+  { year: "2023", title: "Series A & Scale", desc: "Raised $15M to expand our infrastructure and launch the Generative AI Photoshoot suite." },
+  { year: "2024", title: "Global Reach", desc: "Surpassed $1B in GMV processed through our platform with over 500 active enterprise clients." },
 ];
 
 export default function AboutPage() {
-  const heroRef = useRef<HTMLElement>(null);
-  const storyRef = useRef<HTMLElement>(null);
-  const valuesRef = useRef<HTMLElement>(null);
-  const teamRef = useRef<HTMLElement>(null);
-  const milestonesRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Hero animation
-      const heroElements = heroRef.current?.querySelectorAll('.hero-animate');
-      if (heroElements && heroElements.length > 0) {
-        gsap.fromTo(heroElements,
-          { opacity: 0, y: 50 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: 'power3.out',
-          }
-        );
-      }
-
-      // Story section
-      const storyElements = storyRef.current?.querySelectorAll('.story-animate');
-      if (storyElements && storyElements.length > 0) {
-        gsap.fromTo(storyElements,
-          { opacity: 0, y: 40 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            stagger: 0.1,
-            scrollTrigger: {
-              trigger: storyRef.current,
-              start: 'top 75%',
-            }
-          }
-        );
-      }
-
-      // Values section
-      const valueElements = valuesRef.current?.querySelectorAll('.value-card');
-      if (valueElements && valueElements.length > 0) {
-        gsap.fromTo(valueElements,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            stagger: 0.1,
-            scrollTrigger: {
-              trigger: valuesRef.current,
-              start: 'top 80%',
-            }
-          }
-        );
-      }
-
-      // Team section
-      const teamElements = teamRef.current?.querySelectorAll('.team-member');
-      if (teamElements && teamElements.length > 0) {
-        gsap.fromTo(teamElements,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            stagger: 0.1,
-            scrollTrigger: {
-              trigger: teamRef.current,
-              start: 'top 80%',
-            }
-          }
-        );
-      }
-
-      // Milestones section
-      const milestoneElements = milestonesRef.current?.querySelectorAll('.milestone');
-      if (milestoneElements && milestoneElements.length > 0) {
-        gsap.fromTo(milestoneElements,
-          { opacity: 0, x: -30 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.5,
-            stagger: 0.1,
-            scrollTrigger: {
-              trigger: milestonesRef.current,
-              start: 'top 80%',
-            }
-          }
-        );
-      }
-    });
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <main className="relative bg-void">
-      {/* Hero Section */}
-      <section
-        ref={heroRef}
-        className="relative min-h-[70vh] flex items-center pt-32 pb-20"
-      >
-        <div className="absolute inset-0 grid-pattern opacity-30" />
-        
-        <div className="relative w-full px-6 md:px-10 max-w-7xl mx-auto">
-          <p className="hero-animate text-xs font-medium tracking-widest text-neon mb-6">
-            ABOUT US
-          </p>
-          <h1 className="hero-animate text-section text-white max-w-4xl">
-            WE BUILD THE <span className="text-neon">FUTURE</span> OF DIGITAL
+    <main className="w-full bg-white dark:bg-void min-h-screen text-void dark:text-white pt-[72px] pb-32">
+
+      {/* HERO SECTION */}
+      <section className="w-full bg-void text-white border-b-4 border-void dark:border-white py-20 px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto flex flex-col gap-6">
+          <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest opacity-60">
+            <Link href="/" className="hover:text-neon transition-colors">Home</Link>
+            <ChevronRight size={16} />
+            <span>About Us</span>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tight max-w-4xl leading-[1.1]">
+            We Architect the Future of Commerce.
           </h1>
-          <p className="hero-animate mt-8 text-lg md:text-xl text-white/60 max-w-2xl">
-            KROWN is a digital agency born from a passion for technology and design. 
-            We help businesses transform their digital presence and achieve extraordinary results.
+          <p className="text-xl font-medium max-w-2xl text-white/80 mt-4 border-l-4 border-neon pl-6">
+            We are a collective of engineers, designers, and growth hackers obsessed with using artificial intelligence to solve the hardest problems in digital retail.
           </p>
         </div>
       </section>
 
-      {/* Story Section */}
-      <section
-        ref={storyRef}
-        className="relative py-20 md:py-32 border-t border-white/10"
-      >
-        <div className="absolute inset-0 grid-pattern opacity-20" />
-        
-        <div className="relative w-full px-6 md:px-10 max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-            {/* Image */}
-            <div className="story-animate relative group">
-              <div className="absolute inset-0 bg-neon transform translate-x-4 translate-y-4 transition-transform group-hover:translate-x-6 group-hover:translate-y-6" />
-              <img
-                src="/team-photo.jpg"
-                alt="KROWN Team"
-                className="relative w-full aspect-[4/3] object-cover border-2 border-white"
-              />
-            </div>
-            
-            {/* Content */}
-            <div>
-              <p className="story-animate text-xs font-medium tracking-widest text-neon mb-4">
-                OUR STORY
-              </p>
-              <h2 className="story-animate text-3xl md:text-4xl font-black text-white mb-6">
-                FROM BERLIN TO THE WORLD
-              </h2>
-              <div className="story-animate space-y-4 text-white/70 leading-relaxed">
-                <p>
-                  Founded in 2016 in the heart of Berlin, KROWN started with a simple mission: 
-                  to create digital experiences that matter. What began as a small team of 
-                  passionate designers and developers has grown into a full-service digital 
-                  agency with a global reach.
-                </p>
-                <p>
-                  Today, we're a team of 20+ creatives, strategists, and technologists who 
-                  share a common goal – to push the boundaries of what's possible in the 
-                  digital space. We've completed over 150 projects for clients ranging from 
-                  ambitious startups to Fortune 500 companies.
-                </p>
-                <p>
-                  Our approach combines strategic thinking with cutting-edge technology, 
-                  ensuring every project we deliver not only looks exceptional but drives 
-                  real business results.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 mt-24 flex flex-col gap-32">
 
-      {/* Values Section */}
-      <section
-        ref={valuesRef}
-        className="relative py-20 md:py-32 border-t border-white/10"
-      >
-        <div className="absolute inset-0 grid-pattern opacity-30" />
-        
-        <div className="relative w-full px-6 md:px-10 max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="text-xs font-medium tracking-widest text-neon mb-4">
-              WHAT DRIVES US
-            </p>
-            <h2 className="text-section text-white">
-              OUR <span className="text-neon">VALUES</span>
-            </h2>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            {values.map((value, index) => {
-              const Icon = value.icon;
-              return (
-                <div
-                  key={index}
-                  className="value-card p-8 border border-white/10 hover:border-neon transition-colors group"
-                >
-                  <div className="w-14 h-14 flex items-center justify-center border border-neon mb-6 group-hover:bg-neon transition-colors">
-                    <Icon className="w-7 h-7 text-neon group-hover:text-black transition-colors" />
-                  </div>
-                  
-                  <h3 className="text-2xl font-black text-white mb-4">
-                    {value.title}
-                  </h3>
-                  
-                  <p className="text-white/60 leading-relaxed">
-                    {value.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+        {/* OUR VALUES (3 COLUMNS) */}
+        <section className="flex flex-col gap-12">
+          <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight">Our Core Values</h2>
 
-      {/* Team Section */}
-      <section
-        ref={teamRef}
-        className="relative py-20 md:py-32 border-t border-white/10"
-      >
-        <div className="absolute inset-0 grid-pattern opacity-20" />
-        
-        <div className="relative w-full px-6 md:px-10 max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="text-xs font-medium tracking-widest text-neon mb-4">
-              THE PEOPLE
-            </p>
-            <h2 className="text-section text-white">
-              MEET THE <span className="text-neon">TEAM</span>
-            </h2>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {team.map((member, index) => (
-              <div
-                key={index}
-                className="team-member group"
-              >
-                <div className="relative overflow-hidden mb-4">
-                  <div className="absolute inset-0 bg-neon transform translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3" />
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="relative w-full aspect-square object-cover border-2 border-white grayscale group-hover:grayscale-0 transition-all"
-                  />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { icon: Target, title: "Radical Transparency", desc: "No black boxes. No hidden fees. We build in the open and show you exactly how our algorithms work." },
+              { icon: Flame, title: "Relentless Speed", desc: "In commerce, speed is revenue. We ship code daily and optimize for sub-millisecond latencies." },
+              { icon: Eye, title: "Design Matters", desc: "Ugly software makes for ugly workflows. We believe enterprise tools should be a joy to look at and use." },
+            ].map(val => (
+              <div key={val.title} className="bg-white dark:bg-void border-4 border-void dark:border-white p-8 flex flex-col gap-4 custom-shadow hover:-translate-y-2 transition-transform">
+                <div className="w-16 h-16 bg-primary border-4 border-void dark:border-white flex items-center justify-center custom-shadow">
+                  <val.icon className="text-void w-8 h-8" />
                 </div>
-                
-                <h3 className="text-lg font-bold text-white">
-                  {member.name}
-                </h3>
-                <p className="text-sm text-white/50">
-                  {member.role}
-                </p>
+                <h3 className="text-2xl font-black uppercase mt-4">{val.title}</h3>
+                <p className="font-bold opacity-80 bg-gray-100 dark:bg-void-light p-4 border-2 border-void dark:border-white">{val.desc}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Milestones Section */}
-      <section
-        ref={milestonesRef}
-        className="relative py-20 md:py-32 border-t border-white/10"
-      >
-        <div className="absolute inset-0 grid-pattern opacity-30" />
-        
-        <div className="relative w-full px-6 md:px-10 max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="text-xs font-medium tracking-widest text-neon mb-4">
-              OUR JOURNEY
-            </p>
-            <h2 className="text-section text-white">
-              KEY <span className="text-neon">MILESTONES</span>
-            </h2>
-          </div>
-          
-          <div className="space-y-0">
-            {milestones.map((milestone, index) => (
-              <div
-                key={index}
-                className="milestone flex items-center gap-8 py-6 border-b border-white/10"
-              >
-                <span className="text-3xl md:text-4xl font-black text-neon w-24">
-                  {milestone.year}
-                </span>
-                <span className="text-lg text-white/80">
-                  {milestone.event}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="relative py-20 md:py-32 border-t border-white/10">
-        <div className="absolute inset-0 grid-pattern opacity-30" />
-        
-        <div className="relative w-full px-6 md:px-10 max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-6xl font-black text-white mb-6">
-            WANT TO JOIN THE <span className="text-neon">TEAM</span>?
-          </h2>
-          <p className="text-lg text-white/60 mb-10">
-            We're always looking for talented individuals who share our passion for digital excellence.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="btn-brutal">
-              GET IN TOUCH
+        {/* TEAM GRID */}
+        <section className="flex flex-col gap-12 border-4 border-void dark:border-white p-8 lg:p-12 bg-gray-50 dark:bg-void-light custom-shadow">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b-4 border-void dark:border-white pb-8">
+            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight max-w-xl">Meet the Minds Behind the Machine</h2>
+            <Link href="/contact" className="px-6 py-3 bg-neon text-void font-black border-4 border-void hover:bg-white transition-colors custom-shadow uppercase">
+              Join the Team
             </Link>
-            <a 
-              href="mailto:careers@krown.agency" 
-              className="btn-brutal-outline"
-            >
-              VIEW OPEN POSITIONS
-            </a>
           </div>
-        </div>
-      </section>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {team.map((member, i) => (
+              <div key={member.name} className="flex flex-col border-4 border-void dark:border-white bg-white dark:bg-void group cursor-crosshair custom-shadow hover:-translate-y-2 transition-transform">
+                <div className={`aspect-square w-full border-b-4 border-void dark:border-white relative overflow-hidden ${member.bg}`}>
+                  {/* Fake Image Silhouette */}
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-3/4 bg-void dark:bg-white rounded-t-full opacity-10" />
+                  <div className="absolute inset-0 bg-white/0 group-hover:bg-white/20 transition-colors" />
+                  <span className="absolute top-4 right-4 bg-white text-void px-2 font-black text-xs uppercase border-2 border-void">0{i + 1}</span>
+                </div>
+                <div className="p-6 flex flex-col gap-1">
+                  <h3 className="text-xl font-black uppercase">{member.name}</h3>
+                  <p className="font-bold text-primary">{member.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* TIMELINE */}
+        <section className="flex flex-col gap-16 items-center">
+          <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-center">The Journey</h2>
+
+          <div className="flex flex-col gap-0 w-full max-w-4xl relative">
+            <div className="absolute top-0 bottom-0 left-[39px] md:left-1/2 w-1 bg-void dark:bg-white opacity-20 transform md:-translate-x-1/2" />
+
+            {timeline.map((item, i) => (
+              <div key={item.year} className={`flex flex-col md:flex-row w-full relative pt-12 ${i % 2 === 0 ? 'md:justify-end' : 'md:justify-start'}`}>
+
+                {/* Timeline Node */}
+                <div className="absolute top-12 left-5 md:left-1/2 w-10 h-10 bg-primary border-4 border-void dark:border-white rounded-full transform -translate-x-1/2 z-10 custom-shadow flex items-center justify-center">
+                  <div className="w-2 h-2 bg-void dark:bg-white rounded-full" />
+                </div>
+
+                {/* Content Card */}
+                <div className={`w-full pl-20 pr-0 md:w-5/12 md:px-0 flex flex-col gap-4 ${i % 2 === 0 ? 'md:pl-16' : 'md:pr-16 text-left md:text-right'}`}>
+                  <span className="text-4xl md:text-5xl font-black text-void/20 dark:text-white/20 leading-none">{item.year}</span>
+                  <h3 className="text-2xl font-black uppercase">{item.title}</h3>
+                  <p className="font-bold opacity-80">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* MAP & AWARDS STRIP */}
+        <section className="w-full bg-void text-white border-4 border-void p-8 md:p-16 custom-shadow relative lg:-mx-10 lg:w-[calc(100%+80px)] xl:-mx-20 xl:w-[calc(100%+160px)] z-20">
+          <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 justify-between">
+
+            {/* Awards */}
+            <div className="w-full lg:w-1/2 flex flex-col gap-8 border-r-0 lg:border-r-4 border-white/20 lg:pr-16">
+              <h2 className="text-3xl font-black uppercase">Recognition</h2>
+              <div className="flex flex-col gap-4">
+                {[
+                  { t: "Best Enterprise AI Tool", auth: "SaaS Awards 2024" },
+                  { t: "Fastest Growing Tech Innovator", auth: "ET Retail 2023" },
+                  { t: "Top 100 Startups to Watch", auth: "Forbes Asia" },
+                ].map(award => (
+                  <div key={award.t} className="flex gap-4 items-center bg-white/5 border-2 border-white/10 p-4 hover:border-neon transition-colors">
+                    <Trophy className="text-neon flex-shrink-0" />
+                    <div className="flex flex-col">
+                      <h4 className="font-black text-lg">{award.t}</h4>
+                      <p className="opacity-60 text-sm font-bold uppercase tracking-widest">{award.auth}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Locations */}
+            <div className="w-full lg:w-1/2 flex flex-col gap-8">
+              <h2 className="text-3xl font-black uppercase">Our Hubs</h2>
+              <div className="flex flex-col gap-6">
+                {[
+                  { city: "Bangalore", type: "HQ & Engineering", addr: "HSR Layout, Sector 2" },
+                  { city: "Mumbai", type: "Sales & Marketing", addr: "BKC, Bandra East" },
+                  { city: "Delhi NCR", type: "Enterprise Operations", addr: "Cyber City, Gurugram" },
+                ].map(hub => (
+                  <div key={hub.city} className="flex gap-4 items-start">
+                    <MapPin className="text-primary flex-shrink-0 mt-1" />
+                    <div className="flex flex-col">
+                      <h4 className="font-black text-2xl uppercase">{hub.city}</h4>
+                      <p className="text-primary font-bold">{hub.type}</p>
+                      <p className="opacity-60 text-sm font-bold mt-1">{hub.addr}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Link href="/contact" className="mt-auto px-6 py-4 bg-transparent border-4 border-white text-white font-black uppercase hover:bg-white hover:text-void transition-all w-max custom-shadow-white flex gap-2">
+                Visit Us <ArrowUpRight />
+              </Link>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
     </main>
   );
 }
-
-

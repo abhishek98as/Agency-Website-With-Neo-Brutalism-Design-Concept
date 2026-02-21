@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+
 export function Providers({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
 
@@ -38,5 +39,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         };
     }, []);
 
-    return <>{children}</>;
+    return (
+        <>
+            {children}
+        </>
+    );
 }

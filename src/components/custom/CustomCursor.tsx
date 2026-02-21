@@ -11,7 +11,7 @@ export function CustomCursor() {
   useEffect(() => {
     // Check if touch device
     const checkTouch = window.matchMedia('(pointer: coarse)').matches;
-    setIsTouchDevice(checkTouch);
+    setTimeout(() => setIsTouchDevice(checkTouch), 0);
     if (checkTouch) return;
 
     const cursor = cursorRef.current;

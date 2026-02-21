@@ -1,30 +1,266 @@
 "use client";
 
-import { useEffect } from 'react';
-import { Hero } from '@/sections/Hero';
-import { Intro } from '@/sections/Intro';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import Link from "next/link";
+import { Play, CheckCircle2, ArrowRight } from "lucide-react";
 
 export default function Home() {
-    useEffect(() => {
-        // Refresh ScrollTrigger after all components mount
-        const timeout = setTimeout(() => {
-            ScrollTrigger.refresh();
-        }, 100);
-
-        return () => {
-            clearTimeout(timeout);
-        };
-    }, []);
-
     return (
-        <main className="relative">
-            <Hero />
-            <Intro />
+        <main className="w-full bg-white dark:bg-void min-h-screen text-void dark:text-white pt-[72px] overflow-hidden">
+
+            {/* SECTION 1: HERO */}
+            <section className="relative w-full min-h-[calc(100vh-72px)] flex flex-col justify-center px-6 lg:px-10 max-w-7xl mx-auto py-20">
+                <div className="absolute bottom-10 right-10 w-[600px] h-[600px] bg-primary/20 dark:bg-primary/10 rounded-full blur-3xl -z-10 mix-blend-multiply dark:mix-blend-lighten" />
+
+                <div className="flex flex-col lg:flex-row items-center gap-16 w-full">
+                    <div className="w-full lg:w-1/2 flex flex-col gap-8 z-10">
+                        <h1 className="text-5xl md:text-7xl font-black leading-[1.1] tracking-tight uppercase">
+                            Supercharge Your Brand with <span className="text-primary dark:text-neon">AI-Powered</span> Commerce
+                        </h1>
+                        <p className="text-lg md:text-xl font-medium opacity-80 max-w-xl">
+                            From AI photoshoots to marketplace onboarding — TheDigiOcean delivers the tech-stack your business needs to dominate digital retail.
+                        </p>
+
+                        <div className="flex flex-wrap items-center gap-4 mt-4">
+                            <Link href="/contact" className="px-8 py-4 text-white bg-primary border-4 border-void dark:border-white font-black text-lg hover:-translate-y-1 custom-shadow transition-transform">
+                                GET STARTED FREE
+                            </Link>
+                            <button className="px-8 py-4 flex items-center gap-2 text-void dark:text-void bg-white border-4 border-void font-black text-lg hover:-translate-y-1 custom-shadow transition-transform">
+                                <Play fill="currentColor" size={20} /> WATCH DEMO
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="w-full lg:w-1/2 relative h-[500px]">
+                        {/* 3x2 Grid Abstract SVG / CSS Illustration */}
+                        <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-4">
+                            {[1, 2, 3, 4, 5, 6].map((i) => (
+                                <div key={i} className={`border-4 border-void dark:border-white transition-opacity ${i % 2 === 0 ? "bg-neon" : i % 3 === 0 ? "bg-primary" : "bg-white"} flex items-center justify-center`}>
+                                    <div className="w-12 h-12 rounded-full border-4 border-void dark:border-white opacity-50" />
+                                </div>
+                            ))}
+                        </div>
+                        {/* Float Badge over grid */}
+                        <div className="absolute -bottom-6 -left-6 bg-white border-4 border-void dark:border-white p-4 custom-shadow rotate-3 hidden md:block z-20">
+                            <p className="font-black text-void text-2xl tracking-tighter">AI AGENTS</p>
+                            <p className="font-bold text-primary">ONLINE & ACTIVE</p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* STATS ROW */}
+                <div className="w-full mt-20 pt-10 border-t-4 border-void/20 dark:border-white/20 flex flex-wrap justify-between gap-8 z-10">
+                    {[
+                        { label: "Brands Scaled", value: "500+" },
+                        { label: "Products Listed", value: "10M+" },
+                        { label: "Uptime", value: "99.9%" },
+                        { label: "Client Rating", value: "4.9★" },
+                    ].map((stat) => (
+                        <div key={stat.label} className="flex flex-col gap-1">
+                            <span className="text-4xl md:text-5xl font-black">{stat.value}</span>
+                            <span className="text-sm font-bold uppercase opacity-60 tracking-widest">{stat.label}</span>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            {/* SECTION 2: SERVICES OVERVIEW */}
+            <section className="w-full py-24 bg-void text-white border-y-4 border-void dark:border-white">
+                <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-16">
+                    <div className="flex flex-col gap-4 max-w-2xl">
+                        <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight">Everything You Need to Dominate Digital Commerce</h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {[
+                            { icon: "🤖", title: "AI Photoshoot", desc: "Professional product photos generated by AI in minutes, not days.", color: "border-neon" },
+                            { icon: "🛒", title: "AI Ecommerce Listing", desc: "Auto-generate SEO-optimized listings for Amazon, Flipkart, Myntra & Nykaa.", color: "border-primary" },
+                            { icon: "☁️", title: "Cloud Infrastructure", desc: "Scalable, secure cloud solutions that grow with your business.", color: "border-white" },
+                            { icon: "⚙️", title: "Automation & Workflows", desc: "Eliminate manual tasks with intelligent process automation.", color: "border-neon" },
+                            { icon: "📊", title: "Realtime Dashboards", desc: "Live analytics and KPI dashboards powered by AI insights.", color: "border-primary" },
+                            { icon: "📣", title: "Ad Management", desc: "AI-driven ad campaigns across Google, Meta, and marketplace platforms.", color: "border-white" },
+                        ].map((s) => (
+                            <div key={s.title} className={`bg-white text-void border-t-8 ${s.color} border-x-4 border-b-4 border-void p-8 flex flex-col gap-4 custom-shadow`}>
+                                <span className="text-4xl">{s.icon}</span>
+                                <h3 className="text-2xl font-black uppercase">{s.title}</h3>
+                                <p className="font-medium opacity-80 flex-grow">{s.desc}</p>
+                                <Link href="/services" className="font-bold uppercase tracking-widest text-primary flex items-center gap-2 hover:translate-x-2 transition-transform w-max mt-4">
+                                    Learn More <ArrowRight size={16} />
+                                </Link>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION 3: MARKETPLACE ONBOARDING */}
+            <section className="w-full py-24 bg-primary text-void border-b-4 border-void dark:border-white">
+                <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row gap-16 items-center">
+                    <div className="w-full md:w-1/2 flex flex-col gap-8">
+                        <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight leading-[1] text-void">We Onboard You to Every Major Marketplace</h2>
+                        <div className="grid grid-cols-2 gap-4">
+                            {['AMAZON', 'FLIPKART', 'MYNTRA', 'NYKAA'].map(m => (
+                                <div key={m} className="bg-white border-4 border-void text-void font-black text-xl py-6 flex items-center justify-center hover:-translate-y-1 custom-shadow transition-transform">
+                                    {m}
+                                </div>
+                            ))}
+                        </div>
+                        <Link href="/services" className="w-max px-8 py-4 bg-void text-white font-black text-lg border-4 border-white hover:bg-void/90 hover:-translate-y-1 custom-shadow-white transition-all uppercase">
+                            Start Onboarding Today
+                        </Link>
+                    </div>
+                    <div className="w-full md:w-1/2 bg-white border-4 border-void p-8 custom-shadow">
+                        <h3 className="text-2xl font-black uppercase mb-6">Onboarding Benefits</h3>
+                        <ul className="flex flex-col gap-4">
+                            {[
+                                "Account Setup & Verification",
+                                "Bulk Catalogue Uploads",
+                                "A+ Premium Content Creation",
+                                "Dynamic Pricing Strategy",
+                                "Inventory Sync Setup",
+                                "Tax & Compliance Configuration",
+                                "Logistics Partner Integration",
+                                "Initial Campaign Launch"
+                            ].map((benefit) => (
+                                <li key={benefit} className="flex items-start gap-3 font-bold text-lg">
+                                    <CheckCircle2 className="text-neon flex-shrink-0 mt-0.5 border-2 border-void rounded-full bg-void" />
+                                    {benefit}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION 4: AI PHOTOSHOOT FEATURE SPOTLIGHT */}
+            <section className="w-full py-24 bg-white dark:bg-void border-b-4 border-void dark:border-white">
+                <div className="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col lg:flex-row items-center gap-16">
+                    <div className="w-full lg:w-1/2 flex flex-col gap-6">
+                        <span className="px-4 py-1 bg-neon text-void font-black text-sm uppercase tracking-widest border-2 border-void w-max transform -rotate-2">Featured Service</span>
+                        <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight">Studio-Quality Product Photos Without a Studio</h2>
+                        <ul className="flex flex-col gap-4 mt-2">
+                            {[
+                                "Generate thousands of lifestyle images instantly.",
+                                "Zero physical photography costs.",
+                                "Lighting & shadow matching precision.",
+                                "A/B test endless variations."
+                            ].map(item => (
+                                <li key={item} className="flex items-center gap-3 font-bold text-lg opacity-80">
+                                    <span className="w-2 h-2 bg-primary flex-shrink-0" /> {item}
+                                </li>
+                            ))}
+                        </ul>
+                        <Link href="/products" className="w-max px-8 py-4 mt-4 bg-white dark:bg-void text-void dark:text-white font-black text-lg border-4 border-void dark:border-white hover:-translate-y-1 custom-shadow transition-all uppercase">
+                            Try AI Photoshoot Free
+                        </Link>
+                    </div>
+
+                    <div className="w-full lg:w-1/2 relative bg-gray-100 dark:bg-void-light border-4 border-void p-8 flex gap-6 custom-shadow">
+                        {/* Before */}
+                        <div className="w-1/2 flex flex-col gap-4">
+                            <span className="bg-white border-2 border-void px-2 font-bold text-sm w-max">BEFORE</span>
+                            <img src="https://picsum.photos/400/500?grayscale" alt="Before" className="w-full h-auto border-4 border-void opacity-50 grayscale" />
+                        </div>
+                        {/* After */}
+                        <div className="w-1/2 flex flex-col gap-4">
+                            <span className="bg-neon text-void border-2 border-void px-2 font-bold text-sm w-max">AFTER AI</span>
+                            <img src="https://picsum.photos/400/500" alt="After AI" className="w-full h-auto border-4 border-primary custom-shadow" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION 5: SOCIAL MEDIA */}
+            <section className="w-full py-24 bg-void text-white border-b-4 border-void dark:border-white text-center">
+                <div className="max-w-4xl mx-auto px-6 flex flex-col items-center gap-8">
+                    <div className="flex flex-wrap justify-center gap-6">
+                        {['IG', 'FB', 'YT', 'IN', 'PIN', 'X'].map(icon => (
+                            <div key={icon} className="w-16 h-16 bg-white text-void border-4 border-void flex items-center justify-center font-black text-xl hover:bg-neon hover:-translate-y-2 transition-transform cursor-pointer">
+                                {icon}
+                            </div>
+                        ))}
+                    </div>
+                    <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight">Full-Service Social Media Management</h2>
+                    <p className="text-xl opacity-80 font-medium">
+                        We don't just post; we create viral AI-driven content loops designed specifically for commerce platforms to drive unprecedented growth.
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-4 mt-4">
+                        {['Content Calendar', 'Analytics Reports', 'Paid Promotions'].map(pill => (
+                            <span key={pill} className="px-6 py-2 border-2 border-neon text-neon font-bold uppercase rounded-full tracking-widest">
+                                {pill}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION 6: HOW IT WORKS */}
+            <section className="w-full py-24 bg-white dark:bg-void border-b-4 border-void dark:border-white">
+                <div className="max-w-7xl mx-auto px-6 lg:px-10">
+                    <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-center mb-20">How It Works</h2>
+
+                    <div className="relative flex flex-col md:flex-row justify-between gap-10 md:gap-4">
+                        {/* Dashed line */}
+                        <div className="hidden md:block absolute top-10 left-0 right-0 h-1 border-t-4 border-dashed border-void/30 dark:border-white/30 z-0" />
+
+                        {[
+                            { num: 1, text: "Onboard Your Brand" },
+                            { num: 2, text: "Connect Your Marketplaces" },
+                            { num: 3, text: "AI Does the Heavy Lifting" },
+                            { num: 4, text: "Watch Sales Grow" }
+                        ].map((step) => (
+                            <div key={step.num} className="relative z-10 flex flex-col items-center text-center gap-6 md:w-1/4">
+                                <div className="w-20 h-20 bg-primary border-4 border-void dark:border-white text-white font-black text-3xl flex items-center justify-center custom-shadow rounded-full">
+                                    {step.num}
+                                </div>
+                                <h3 className="font-black text-xl uppercase">{step.text}</h3>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* SECTION 7: TESTIMONIALS */}
+            <section className="w-full py-24 bg-neon text-void border-b-4 border-void dark:border-white">
+                <div className="max-w-7xl mx-auto px-6 lg:px-10">
+                    <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight mb-16 max-w-2xl">Trusted by 500+ Brands Across India</h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {[1, 2, 3].map(i => (
+                            <div key={i} className="bg-white border-4 border-void p-8 flex flex-col gap-6 custom-shadow hover:-translate-y-2 transition-transform">
+                                <div className="flex gap-1 text-void">
+                                    {[1, 2, 3, 4, 5].map(star => <span key={star} className="text-xl">★</span>)}
+                                </div>
+                                <p className="text-lg font-bold">"TheDigiOcean completely transformed our online presence. The AI photoshoot tool alone saved us ₹5 Lakhs in studio fees this quarter."</p>
+                                <div className="mt-auto flex items-center gap-4 pt-6 border-t-2 border-void/10">
+                                    <img src={`https://picsum.photos/seed/${i}/100/100`} alt="Avatar" className="w-12 h-12 rounded-full border-2 border-void" />
+                                    <div>
+                                        <p className="font-black uppercase text-sm">Rahul Sharma</p>
+                                        <p className="text-xs font-bold opacity-60">Director, TechWear</p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+
+            {/* SECTION 9: CTA BANNER */}
+            <section className="w-full py-32 bg-primary text-void text-center border-t-4 border-void">
+                <div className="max-w-4xl mx-auto px-6 flex flex-col items-center gap-8">
+                    <h2 className="text-6xl md:text-8xl font-black uppercase tracking-tight leading-[0.9]">Ready to Scale Your Brand?</h2>
+                    <p className="text-2xl font-bold max-w-2xl opacity-80">Join the thousands of sellers growing 300% faster with our Agency stack.</p>
+                    <div className="flex flex-wrap justify-center gap-6 mt-8">
+                        <Link href="/contact" className="px-10 py-5 bg-void text-white font-black text-xl border-4 border-white hover:-translate-y-2 custom-shadow-white transition-all uppercase">
+                            Get Started
+                        </Link>
+                        <Link href="/demo" className="px-10 py-5 bg-white text-void font-black text-xl border-4 border-void hover:-translate-y-2 custom-shadow transition-all uppercase">
+                            Talk to Sales
+                        </Link>
+                    </div>
+                </div>
+            </section>
+
         </main>
     );
 }
-
